@@ -1,0 +1,28 @@
+SOLARCALC RAILWAY — LANGKAH DEPLOY
+================================
+1. Folder ini hanya berisi salinan app.py, requirements, dan konfigurasi aman.
+   Database akun/riwayat ASLI TIDAK termasuk.
+2. Buat repository PRIVATE di GitHub; unggah ISI folder railway_deploy.
+3. Railway > New Project > Deploy from GitHub Repo > pilih repo.
+4. Railway Service > Variables, isi:
+     SOLARCALC_PRODUCTION = 1
+     SOLARCALC_MULTIUSER = 1
+     SOLARCALC_SECRET_KEY = (buat nilai acak >=32 karakter)
+     SOLARCALC_REGISTRATION_CODE = (buat kode undangan acak >=16 karakter)
+     SOLARCALC_DB_PATH = /app/data/solarcalc.db
+   JANGAN masukkan password dan secret ke GitHub, gambar, atau chat.
+5. Hubungkan Railway Volume ke service dengan MOUNT PATH /app/data.
+   Lakukan sebelum mengaktifkan website untuk penyimpanan database persisten.
+6. Settings > Deploy > Start Command:
+     gunicorn --workers 1 --bind 0.0.0.0:$PORT app:app
+   Penting: satu worker untuk SQLite dalam versi awal.
+7. Settings > Networking > Public Networking > Generate Domain.
+8. Deploy / Redeploy. Buka domain dan registrasi pengguna dengan kode undangan.
+9. Database baru akan kosong; jangan berharap riwayat laptop/PythonAnywhere muncul otomatis.
+   Pindahkan database SECARA TERPISAH melalui backup dan impor ke volume,
+   setelah diuji dahulu. Jangan melakukan impor di tengah penggunaan aktif.
+10. Akun PythonAnywhere lama tetap aktif sebagai cadangan sampai semua uji beres.
+
+Railway Free: penggunaan $1 per bulan, mungkin sleep; trial nominal/waktu terbatas.
+Dokumentasi: https://docs.railway.com/quick-start
+Volume: https://docs.railway.com/volumes

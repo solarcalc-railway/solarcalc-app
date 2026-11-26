@@ -1,0 +1,16 @@
+# Kunci, akun, dan database jangan diunggah ke repository
+.env
+.env.*
+!.env.example
+*.db
+*.db-*
+*.sqlite
+*.sqlite3
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.zip
+*.bak
+*backup*
+*cadangan*
